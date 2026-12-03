@@ -5,13 +5,13 @@
 	"upload_source_maps": true,
 	"kv_namespaces": [
 		{
-			"binding": "AUTH_STORAGE",
+			"binding": "NAMESPACE",
 			"id": "13a468e30cc84fe58ff6297d799050f2"
 		}
 	],
 	"d1_databases": [
 		{
-			"binding": "AUTH_DB",
+			"binding": "DATABASE",
 			"database_name": "readtalk_db",
 			"database_id": "ff653b9c-4e2c-479d-8aa4-497da62de3c5"
 		}
