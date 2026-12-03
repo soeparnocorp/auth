@@ -42,7 +42,7 @@ export default {
 		// The real OpenAuth server code starts here:
 		return issuer({
 			storage: CloudflareStorage({
-				namespace: env.NAMESPACE as CloudflareStorageOptions["namespace"],
+				namespace: env.SESSION as CloudflareStorageOptions["namespace"],
 			}),
 			subjects,
 			providers: {
