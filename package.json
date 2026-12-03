@@ -1,8 +1,8 @@
 {
-	"name": "authentic",
-	"description": "Deploy an OpenAuth server on Cloudflare Workers.",
+	"name": "auth",
+	"description": "Authentication server on Cloudflare Workers.",
 	"cloudflare": {
-		"label": "OpenAuth Server",
+		"label": "Authentication Server",
 		"products": [
 			"Workers",
 			"D1",
@@ -28,6 +28,6 @@
 		"check": "tsc && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
-		"predeploy": "wrangler d1 migrations apply AUTH_DB --remote"
+		"predeploy": "wrangler d1 migrations apply DATABASE --remote"
 	}
 }
