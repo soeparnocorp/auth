@@ -5,6 +5,8 @@
 		"label": "Server",
 		"products": [
 			"Workers",
+			"Workers AI",
+			"AI Gateway",
 			"Durable Object",			
 			"D1",
 			"KV",
