@@ -98,7 +98,7 @@ export class Users extends DurableObject {
     });
 
 
-    this.app.get('/chats', async (c) => {
+    this.app.get('/chat', async (c) => {
 
       const userId = c.req.header('X-User-Id');
 
@@ -161,7 +161,7 @@ export class Users extends DurableObject {
     });
 
 
-    this.app.post('/chats', async (c) => {
+    this.app.post('/chat', async (c) => {
 
       const userId = c.req.header('X-User-Id');
 
