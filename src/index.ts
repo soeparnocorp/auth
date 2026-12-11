@@ -572,7 +572,7 @@ export default {
 			theme: {
 				title: "Authentication",
 				primary: "#000000",
-				favicon: "https://raw.githubusercontent.com/readtalk/asean/refs/heads/main/public/favicon.ico",
+				favicon: "https://whoasked.soeparnocorp.web.id/app/favicon.ico",
 				logo: {
 					dark: "https://pub-9288da791e4241b3a1c4c6ff883eaff5.r2.dev/upload/7d8db343-cb17-4453-9b0f-0f327bcb283a-1000093818.png",
 					light:
