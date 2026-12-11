@@ -24,11 +24,11 @@
     "CALL_TURN_KEY_ID": "f2f8c6d8f31d7b0a1adf2bf76cd5b45b"    
   },
   "exports": {
-    "Online": {
+    "Users": {
       "type": "durable-object",
       "storage": "sqlite"
     },
-    "Chat": {
+    "Room": {
       "type": "durable-object",
       "storage": "sqlite"
     }
@@ -36,12 +36,12 @@
   "durable_objects": {
     "bindings": [
       {
-        "class_name": "Online",
-        "name": "ONLINE"
+        "class_name": "Users",
+        "name": "USERS"
       },
       {
-        "class_name": "Chat",
-        "name": "CHAT"
+        "class_name": "Room",
+        "name": "ROOM"
       }
     ]
   },
