@@ -6,14 +6,14 @@
   "kv_namespaces": [
     {
       "binding": "SESSION",
-      "id": "fe0ceed016174c799cbc01fc71d870f3"
+      "id": "17b8a9ebf54946349d0c5bb150c60319"
     }
   ],
   "d1_databases": [
     {
       "binding": "DATABASE",
-      "database_name": "auth",
-      "database_id": "fe1c4dd4-967c-46da-9522-6921d3455198"
+      "database_name": "database",
+      "database_id": "d5e38bcf-e516-49f4-88fa-e01a7344b24f"
     }
   ],
   "ai": {
@@ -41,7 +41,7 @@
       },
       {
         "class_name": "Chat",
-        "name": "Chat"
+        "name": "CHAT"
       }
     ]
   },
