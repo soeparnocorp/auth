@@ -1,4 +1,4 @@
--- Migration number: 0002
+-- Migration number: 0002 adding
 ALTER TABLE user ADD COLUMN username TEXT;
 ALTER TABLE user ADD COLUMN yourname TEXT;
 ALTER TABLE user ADD COLUMN date_of_birth TEXT;
