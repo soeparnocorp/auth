@@ -503,7 +503,7 @@ app.post('/settings/upload', async (c) => {
 		const fileExtension = file.name.split(".").pop() || "jpeg";
 		const uniqueFilename = `settings/${userId}/${crypto.randomUUID()}.${fileExtension}`;
 		try {
-			await c.env.USER_ASSETS.put(uniqueFilename, file, {
+			await c.env.USERS_ASSETS.put(uniqueFilename, file, {
 				httpMetadata: {
 					contentType: file.type,
 				},
