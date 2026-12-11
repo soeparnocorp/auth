@@ -3,6 +3,13 @@
   "main": "src/index.ts",
   "name": "auth",
   "upload_source_maps": true,
+
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "bucket"
+    }
+  ],
   "kv_namespaces": [
     {
       "binding": "SESSION",
