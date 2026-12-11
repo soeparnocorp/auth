@@ -86,8 +86,8 @@ export class Room extends DurableObject<Env> {
                 `,
                 params: [messageId]
             }) as Record<string, SqlStorageValue>[];
-            const authId = this.env.ROOM.idFromName('default');
-            const authStub = this.env.ROOM.get(authId);
+            const authId = this.env.USERS.idFromName('default');
+            const authStub = this.env.USERS.get(authId);
             await (authStub as any).notify(chatId, message);
             return c.json({
                 success: true,
@@ -114,7 +114,7 @@ export class Room extends DurableObject<Env> {
                         contentType: file.type,
                     }
                 });
-                const assetUrl = `https://pub-b8600d78cd7444e0b66bf753906f5370.r2.dev/${uniqueFilename}`;
+                const assetUrl = `https://pub-9288da791e4241b3a1c4c6ff883eaff5.r2.dev/${uniqueFilename}`;
                 return c.json({
                     success: true,
                     url: assetUrl
