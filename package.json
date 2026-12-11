@@ -1,12 +1,14 @@
 {
 	"name": "auth",
-	"description": "Authentication server on Cloudflare Workers.",
+	"description": "Server on Cloudflare Workers.",
 	"cloudflare": {
-		"label": "Authentication Server",
+		"label": "Server",
 		"products": [
 			"Workers",
+			"Durable Object",			
 			"D1",
-			"KV"
+			"KV",
+			"R2"
 		],
 		"categories": [],
 		"preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/5764e3ad-0e07-4873-1139-39ba4e6ab200/public",
@@ -15,6 +17,7 @@
 	},
 	"dependencies": {
 		"@openauthjs/openauth": "0.4.3",
+		"@outerbase/browsable-durable-object": "^0.1.1",
 		"hono": "4.11.1",
 		"valibot": "1.2.0"
 	},
