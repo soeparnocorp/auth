@@ -318,7 +318,7 @@ app.all('/ws', async (c) => {
 	}
 });
 
-app.all('/chat/*', async (c) => {
+app.all('/chats/*', async (c) => {
 	const authHeader = c.req.header("Authorization");
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
 		return c.json({ success: false, error: "Unauthorized" }, 401);
@@ -479,6 +479,47 @@ app.post('/settings', async (c) => {
 	}
 });
 
+app.post('/settings/upload', async (c) => {
+	const authHeader = c.req.header("Authorization");
+	if (!authHeader || !authHeader.startsWith("Bearer ")) {
+		return c.json({ success: false, error: "Unauthorized" }, 401);
+	}
+	const token = authHeader.replace("Bearer ", "");
+	try {
+		const payloadBase64 = token.split(".")[1];
+		const payload = JSON.parse(atob(payloadBase64));
+		const userId = payload.properties?.id || payload.sub;
+		if (!userId) {
+			return c.json({ success: false, error: "Invalid token" }, 401);
+		}
+		const formData = await c.req.formData();
+		const file = formData.get("file") as File | null;
+		if (!file) {
+			return c.json({ success: false, error: "No file provided" }, 400);
+		}
+		if (!file.type.startsWith("image/")) {
+			return c.json({ success: false, error: "Only image files are allowed" }, 400);
+		}
+		const fileExtension = file.name.split(".").pop() || "jpeg";
+		const uniqueFilename = `settings/${userId}/${crypto.randomUUID()}.${fileExtension}`;
+		try {
+			await c.env.USER_ASSETS.put(uniqueFilename, file, {
+				httpMetadata: {
+					contentType: file.type,
+				},
+			});
+			const url = `https://pub-9288da791e4241b3a1c4c6ff883eaff5.r2.dev/${uniqueFilename}`;
+			return c.json({ success: true, url });
+		} catch (error) {
+			console.error("Settings upload error:", error);
+			return c.json({ success: false, error: "Failed to upload file" }, 500);
+		}
+	} catch (error) {
+		console.error("Settings upload error:", error);
+		return c.json({ success: false, error: "Failed to upload file" }, 500);
+	}
+});
+
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext) {
 		const url = new URL(request.url);
@@ -535,7 +576,7 @@ export default {
 			}
 		}
 
-		if (url.pathname.startsWith('/users') || url.pathname === '/ws' || url.pathname === '/settings' || url.pathname.startsWith('/chats') || url.pathname.startsWith('/notifications') || url.pathname.startsWith('/ai') || url.pathname.startsWith('/call')) {
+		if (url.pathname.startsWith('/users') || url.pathname === '/ws' || url.pathname.startsWith('/settings') || url.pathname.startsWith('/chats') || url.pathname.startsWith('/notifications') || url.pathname.startsWith('/ai') || url.pathname.startsWith('/call')) {
 			return app.fetch(request, env, ctx);
 		}
 
@@ -572,7 +613,7 @@ export default {
 			theme: {
 				title: "Authentication",
 				primary: "#000000",
-				favicon: "https://whoasked.soeparnocorp.web.id/app/favicon.ico",
+				favicon: "https://raw.githubusercontent.com/readtalk/asean/refs/heads/main/public/favicon.ico",
 				logo: {
 					dark: "https://pub-9288da791e4241b3a1c4c6ff883eaff5.r2.dev/upload/7d8db343-cb17-4453-9b0f-0f327bcb283a-1000093818.png",
 					light:
