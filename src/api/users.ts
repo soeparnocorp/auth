@@ -4,7 +4,7 @@ import { DurableObject } from "cloudflare:workers";
 import { Browsable } from "@outerbase/browsable-durable-object";
 
 @Browsable()
-export class Authentication extends DurableObject {
+export class Users extends DurableObject {
 
   private app: Hono = new Hono();
 
