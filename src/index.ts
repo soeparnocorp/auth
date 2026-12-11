@@ -318,7 +318,7 @@ app.all('/ws', async (c) => {
 	}
 });
 
-app.all('/chats/*', async (c) => {
+app.all('/chat/*', async (c) => {
 	const authHeader = c.req.header("Authorization");
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
 		return c.json({ success: false, error: "Unauthorized" }, 401);
