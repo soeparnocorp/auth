@@ -3,13 +3,6 @@
   "main": "src/index.ts",
   "name": "auth",
   "upload_source_maps": true,
-
-  "r2_buckets": [
-    {
-      "binding": "BUCKET",
-      "bucket_name": "bucket"
-    }
-  ],
   "kv_namespaces": [
     {
       "binding": "SESSION",
@@ -52,6 +45,18 @@
       }
     ]
   },
+  "r2_buckets": [
+    {
+      "binding": "USERS_ASSETS",
+      "bucket_name": "users-assets"
+    }
+  ],
+  "routes": [
+		{
+			"pattern": "auth.soeparnocorp.web.id",
+			"zone_name": "soeparnocorp.web.id"
+		}
+	],
   "observability": {
     "enabled": true
   },
